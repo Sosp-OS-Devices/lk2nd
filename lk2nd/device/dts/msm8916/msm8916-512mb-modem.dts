@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	qcom,msm-id = <QCOM_ID_MSM8916 0>;
+	qcom,board-id = <QCOM_BOARD_ID_MTP 0x100>;
+};
+
+&lk2nd {
+
+	stick-common {
+		model = "4G Modem Stick";
+		compatible = "stick,common";
+
+		/*
+		 * Use this node with lk1st:
+		 * make ... LK2ND_BUNDLE_DTB="msm8916-512mb-modem.dtb" LK2ND_COMPATIBLE="stick,common"
+		 */
+
+		lk2nd,dtb-files = "msm8916-stick-common";
+	};
+	
+	mifi-wt12 {
+		model = "Mifi WT12 4G Modem";
+		compatible = "mifi,wt12";
+
+		/*
+		 * Note:
+		 * Use this node with lk1st:
+		 * make ... LK2ND_BUNDLE_DTB="msm8916-512mb-modem.dtb" LK2ND_COMPATIBLE="mifi,wt12" ...
+		 */
+		lk2nd,match-cmdline = "* mdss_mdp.panel=1:spi:0:qcom,mdss_spi_st7735s_128128_cmd";
+
+		lk2nd,dtb-files = "msm8916-mifi-wt12";
+		
+		gpio-keys {
+			compatible = "gpio-keys";
+			edl {
+				/* Set Reset Button on the back */
+				lk2nd,code = <KEY_HOME>;
+				gpios = <&tlmm 102 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			};
+		};
+	};
+
+};

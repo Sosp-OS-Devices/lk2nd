@@ -11,6 +11,7 @@ QCDTBS += \
 	$(LOCAL_DIR)/msm8216-samsung.dtb \
 	$(LOCAL_DIR)/msm8239-samsung.dtb \
 	$(LOCAL_DIR)/msm8916-512mb-mtp.dtb \
+	$(LOCAL_DIR)/msm8916-512mb-modem.dts \
 	$(LOCAL_DIR)/msm8916-512mb-qrd-skuh.dtb \
 	$(LOCAL_DIR)/msm8916-asus-z00e.dtb \
 	$(LOCAL_DIR)/msm8916-asus-z00l.dtb \
