@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	qcom,msm-id = <QCOM_ID_APQ8074PRO_AC 0x10000>,
+		      <QCOM_ID_MSM8274PRO_AC 0x10000>,
+		      <QCOM_ID_MSM8674PRO_AC 0x10000>,
+		      <QCOM_ID_MSM8974PRO_AC 0x10000>;
+
+	qcom,board-id = <QCOM_BOARD_ID_MTP 0>;
+};
+
+&lk2nd {
+	
+	xiaomi-cancro {
+		model = "Xiaomi MI 3 (cancro)";
+		compatible = "xiaomi,cancro";
+		lk2nd,match-panel;
+
+		//FIXME:lk2nd,dtb-files = "qcom-msm8974pro-xiaomi-cancro";
+
+		panel {
+			compatible = "xiaomi,cancro-panel", "lk2nd,panel";
+
+			qcom,mdss_dsi_sharp_fhd_video {
+				compatible = "xiaomi,cancro-sharp-fhd-video";
+			};
+			qcom,mdss_dsi_jdi_fhd_cmd {
+				compatible = "xiaomi,cancro-jdi-fhd-cmd";
+			};
+			qcom,mdss_dsi_jdi_fhd_cmd_95 {
+				compatible = "xiaomi,cancro-jdi-fhd-cmd-95";
+			};
+			qcom,mdss_dsi_sharp_fhd_cmd {
+				compatible = "xiaomi,cancro-sharp-fhd-cmd";
+			};
+
+			qcom,mdss_dsi_sharp_fhd_cmd_95 {
+				compatible = "xiaomi,cancro-sharp-fhd-cmd-95";
+			};
+
+			qcom,mdss_dsi_sharp_fhd_xcmd {
+				compatible = "xiaomi,cancro-sharp-fhd-xcmd";
+			};
+
+			qcom,mdss_dsi_rsp_fhd_xcmd {
+				compatible = "xiaomi,cancro-rsp-fhd-xcmd";
+			};
+		};
+	};
+};
+
